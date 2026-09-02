@@ -1,0 +1,1 @@
+void FATread(char name[], char ext[], char output_buffer[]);

@@ -1,0 +1,10 @@
+void print(const char* comand);
+int my_strcmp(const char* s1, const char* s2);
+void readLine(char* command, int max_len);
+void clear();
+int findDot(char cmd_arg[],char name[],char ext[]);
+void interpretator();
+void validFile(int size);
+void run (char name[], char ext[]);
+void clear_screen();
+void copy(char FromStr[], char ToStr[], int max);

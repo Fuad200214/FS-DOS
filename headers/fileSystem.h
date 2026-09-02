@@ -1,0 +1,20 @@
+struct FS_Entry {
+    unsigned int flags;
+    char name[21];
+    char ext[7];
+    unsigned int start_lba;
+    unsigned int size;
+    unsigned char reserved[27];
+} __attribute__((packed));
+void createFile(char name[], char ext[]);
+void writeSector(int lba,unsigned char buffer[]);
+void readSector(int lba,unsigned char buffer[]);
+void initFileSystem();
+void createDirectory(char name[]);
+void editFile(char name[],char ext[]);
+void readFile(char name[],char ext[]);
+void deleteFile(char name[],char ext[]);
+void deleteDirectory(char name[]);
+void changeDirectory(char name[]);
+void exitDirectory();
+void showDirectoriesAndFiles();
