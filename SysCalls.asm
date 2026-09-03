@@ -1,12 +1,17 @@
 bits 32
 extern _pool
 extern _mouse_x, _mouse_y
+extern _createFile
+extern _createDirectory
 SysCall_handler:
     pushad
     cmp EAX, 48
     je .get_time
     cmp EAX, 149
     je .turn_grathic
+    cmp EAX, 37
+    je .create_file
+    cmp EAX, 32
     jne .return
 .get_time:
     mov al, 0x00 ; seconds
@@ -35,6 +40,10 @@ SysCall_handler:
     mov eax, 1
     mov [esp + 28], eax
     jmp .return
+.create_file:
+    call _createFile
+.create_dir:
+    call _createDirectory
 .return:
     popad
     iretd
