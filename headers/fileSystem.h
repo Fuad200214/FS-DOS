@@ -1,7 +1,7 @@
 struct FS_Entry {
     unsigned int flags;
-    char name[21];
-    char ext[7];
+    char name[20];
+    char ext[8];
     unsigned int start_lba;
     unsigned int size;
     unsigned char reserved[27];

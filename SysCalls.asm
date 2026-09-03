@@ -12,6 +12,7 @@ SysCall_handler:
     cmp EAX, 37
     je .create_file
     cmp EAX, 32
+    je .create_dir
     jne .return
 .get_time:
     mov al, 0x00 ; seconds
@@ -41,9 +42,25 @@ SysCall_handler:
     mov [esp + 28], eax
     jmp .return
 .create_file:
+    mov ebp, esp
+    mov edx, [ebp + 20]
+    mov ecx, [ebp + 24]
+    push edx
+    push ecx
     call _createFile
+    add esp, 8
+    mov eax, 1
+    mov [ebp + 28], eax
+    jmp .return
 .create_dir:
+    mov ebp, esp
+    mov edx, [ebp + 24]
+    push edx
     call _createDirectory
+    add esp, 4
+    mov eax, 1
+    mov [ebp + 28], eax
+    jmp .return
 .return:
     popad
     iretd
