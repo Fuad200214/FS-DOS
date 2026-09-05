@@ -4,7 +4,8 @@ struct FS_Entry {
     char ext[8];
     unsigned int start_lba;
     unsigned int size;
-    unsigned char reserved[27];
+    unsigned int right;
+    unsigned char reserved[23];
 } __attribute__((packed));
 void createFile(char name[], char ext[]);
 void writeSector(int lba,unsigned char buffer[]);

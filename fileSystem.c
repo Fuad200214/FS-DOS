@@ -55,6 +55,7 @@ void createFile(char name[],char ext[]) {
             copy(name, files[bit].name, sizeof(files[bit].name));
             copy(ext, files[bit].ext, sizeof(files[bit].ext));
             files[bit].flags = 1;
+            files[bit].right = 2;
             files[bit].size = 0;
             files[bit].start_lba = 0;
             writeFileOrDirectory(selected_directory_LBA, directory_buffer);

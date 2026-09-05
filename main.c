@@ -82,7 +82,6 @@ void readLine(char* command, int max_len){
       '\t', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\n',
         0,  'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', '\'', '`',  0,
        '\\', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/',   0,  '*',  0,
-       ' '  // Скан-код 0x39 (57) — это ПРОБЕЛ!
     };
     int letter_size = sizeof(letter);
     while (1) {
